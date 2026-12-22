@@ -2,421 +2,399 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f3eee5">
-<meta name="description" content="TASIMAS makes creative software for image, video, audio, music, and design.">
-<title>TASIMAS — Creative software for people who make things</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F3EEE5">
+<meta name="description" content="TASIMAS makes creative software for image, video, audio, music, and design. Tools for curious people who make things.">
+<title>TASIMAS — Make something wonderful</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* 50 / 30 / 20 palette: warm canvas / studio ink / persimmon. */
   --primary:#F3EEE5;
-  --primary-raised:#FBF8F2;
-  --primary-muted:#E8E0D4;
+  --primary-light:#FBF8F2;
+  --primary-deep:#E8E0D4;
   --secondary:#252A26;
   --secondary-soft:#343B35;
-  --secondary-rule:#4C554D;
+  --secondary-line:#4C554D;
   --accent:#DE5B3A;
   --accent-soft:#F0D6CB;
+  --accent-pale:#F7E8E1;
   --accent-deep:#7E3324;
   --ink:var(--secondary);
   --muted:#626961;
-  --quiet:#82877E;
-  --rule:#D6CEC2;
-  /* Shared spacing scale: all layout rhythm comes from this set. */
-  --space-1:4px;
-  --space-2:8px;
-  --space-3:12px;
-  --space-4:16px;
-  --space-5:20px;
-  --space-6:24px;
-  --space-8:32px;
-  --space-10:40px;
-  --space-12:48px;
-  --space-16:64px;
-  --space-20:80px;
-  --space-24:96px;
-  --gutter:clamp(24px,5vw,72px);
-  --section-space:clamp(72px,7.5vw,104px);
-  --content-gap:clamp(32px,6vw,88px);
+  --quiet:#858A80;
+  --line:#D6CEC2;
+  --line-warm:#DDB8AA;
   --sans:"DM Sans",Arial,sans-serif;
-  --display:"Space Grotesk", "DM Sans",sans-serif;
+  --display:"Space Grotesk","DM Sans",sans-serif;
   --mono:"IBM Plex Mono",monospace;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;
+  --s8:32px;--s10:40px;--s12:48px;--s16:64px;--s20:80px;--s24:96px;
+  --gutter:clamp(22px,5vw,72px);
+  --section:clamp(76px,8vw,112px);
+  --content:clamp(30px,5.5vw,78px);
+  --radius-sm:12px;--radius-md:20px;--radius-lg:30px;--radius-pill:999px;
+  --shadow:0 20px 60px rgba(44,38,31,.10);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{margin:0;background:var(--primary);color:var(--ink);font:16px/1.58 var(--sans);-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--primary);color:var(--ink);font:400 16px/1.65 var(--sans);letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.shell{width:min(100% - 2*var(--gutter),1320px);margin:auto}
-.header{border-bottom:1px solid var(--rule);background:var(--primary)}
-.header-in{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-6)}
-.brand{display:flex;align-items:center;gap:var(--space-3);font:700 19px var(--display);letter-spacing:.045em}
-.mark{width:34px;height:34px}
-.nav{display:flex;align-items:center;gap:clamp(24px,3vw,40px);margin-left:auto}
-.nav a,.header-cta{font-size:14px;font-weight:600;color:#465048}
+button{font:inherit}
+svg{display:block}
+.shell{width:min(100% - 2*var(--gutter),1280px);margin-inline:auto}
+.skip-link{position:absolute;left:var(--s4);top:-60px;z-index:20;padding:var(--s3) var(--s4);background:var(--secondary);color:var(--primary);border-radius:var(--radius-sm)}
+.skip-link:focus{top:var(--s4)}
+/* Navigation */
+.header{position:relative;z-index:10;border-bottom:1px solid var(--line);background:var(--primary)}
+.header-in{min-height:82px;display:flex;align-items:center;gap:var(--s8)}
+.brand{display:inline-flex;align-items:center;gap:var(--s3);font:700 19px/1 var(--display);letter-spacing:.045em;white-space:nowrap}
+.brand-mark{width:34px;height:34px}
+.nav{display:flex;align-items:center;gap:clamp(20px,2.8vw,36px);margin-left:auto}
+.nav a{color:#4E574F;font-size:14px;font-weight:600;transition:color .18s ease}
 .nav a:hover,.footer a:hover{color:var(--accent)}
-.header-cta{padding:11px 17px;background:var(--secondary);color:var(--primary)}
-.header-cta:hover{background:var(--accent);color:white}
-.menu{display:none;border:1px solid var(--rule);background:transparent;color:var(--secondary);padding:var(--space-2)}
-.hero{padding:clamp(72px,8vw,112px) 0}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:var(--content-gap);align-items:center}
-.eyebrow{margin:0 0 var(--space-6);color:var(--muted);font:500 12px var(--mono);letter-spacing:.045em;text-transform:uppercase}
-.eyebrow:before{content:"";display:inline-block;width:8px;height:8px;margin:0 11px 1px 0;background:var(--accent);transform:rotate(45deg)}
-h1{max-width:760px;margin:0;font:600 clamp(54px,6.5vw,91px)/.99 var(--display);letter-spacing:-.075em}
-h1 span{display:block}
-h1 .accent{color:var(--accent)}
-.intro{max-width:580px;margin:var(--space-6) 0 0;color:#535B53;font-size:clamp(17px,1.55vw,20px);line-height:1.65}
-.actions{display:flex;gap:var(--space-6);align-items:center;flex-wrap:wrap;margin-top:var(--space-8)}
-.primary{display:inline-flex;min-height:52px;align-items:center;padding:0 var(--space-6);background:var(--accent);color:white;font-weight:700}
-.primary:hover{background:var(--accent-deep)}
-.secondary-link{min-height:52px;display:inline-flex;align-items:center;border-bottom:1px solid var(--secondary);font-weight:600}
-.secondary-link:hover{color:var(--accent);border-color:var(--accent)}
-.feature{padding:clamp(var(--space-6),2.5vw,var(--space-8));background:var(--secondary);color:var(--primary)}
-.feature-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-4);padding-bottom:var(--space-5);border-bottom:1px solid var(--secondary-rule)}
-.feature-head h2{margin:0;font:600 18px var(--display)}
-.meta,.feature-foot{font:11px var(--mono);color:#B9C0B7;letter-spacing:.025em}
-.feature-body{padding:var(--space-6) 0}
-.product-mark{width:76px;height:76px;margin-bottom:var(--space-6);display:grid;place-items:center;background:var(--accent);color:white}
-.product-mark svg{width:51px;height:51px}
-.feature h3{margin:0;font:600 clamp(31px,3.5vw,43px)/1.05 var(--display);letter-spacing:-.055em}
-.feature-copy{max-width:410px;margin:var(--space-3) 0 0;color:#C7CDC5;font-size:14px}
-.feature-tags{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-5)}
-.feature-tags span{padding:var(--space-2) var(--space-3);border:1px solid var(--secondary-rule);font:11px var(--mono);color:#E4E7E0}
-.feature-foot{display:flex;justify-content:space-between;gap:var(--space-4);padding-top:var(--space-4);border-top:1px solid var(--secondary-rule)}
-.feature-foot a{color:var(--primary);border-bottom:1px solid #8B968C}
-.feature-foot a:hover{color:#F3A58D;border-color:#F3A58D}
-.section{padding:var(--section-space) 0;border-top:1px solid var(--rule)}
-.heading-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--content-gap);margin-bottom:var(--space-10)}
-.heading-grid h2,.principles h2,.about h2{margin:0;font:600 clamp(34px,4vw,54px)/1.04 var(--display);letter-spacing:-.065em}
-.heading-grid p{max-width:620px;margin:0;color:var(--muted);font-size:18px;line-height:1.65}
-.range{display:grid;grid-template-columns:repeat(4,1fr);background:var(--accent-soft);border-top:1px solid #E2BBAE;border-bottom:1px solid #E2BBAE}
-.range article{min-height:176px;padding:var(--space-6) var(--space-5)}
-.range article+article{border-left:1px solid #DDB8AA}
-.range h3{margin:0 0 var(--space-3);font:600 20px var(--display);letter-spacing:-.04em}
-.range p{margin:0;color:#62574F;font-size:14px;line-height:1.55}
-.range .index{display:block;margin-bottom:var(--space-6);color:var(--accent-deep);font:11px var(--mono)}
-.principles{padding:var(--section-space) 0;background:var(--secondary);color:var(--primary)}
-.principles-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--content-gap)}
-.principles-intro p{max-width:350px;margin:var(--space-6) 0 0;color:#C2C9C0}
-.principle-list{border-top:1px solid var(--secondary-rule)}
-.principle{display:grid;grid-template-columns:.7fr 1.3fr;gap:var(--space-6);padding:var(--space-5) 0;border-bottom:1px solid var(--secondary-rule)}
-.principle h3{margin:0;font:600 17px var(--display)}
-.principle p{margin:0;color:#C2C9C0;font-size:14px}
-.creator-note{padding:clamp(56px,6.5vw,80px) 0;background:var(--accent);color:white}
-.creator-note-in{display:grid;grid-template-columns:1fr 1fr;gap:var(--content-gap);align-items:end}
-.creator-note h2{max-width:600px;margin:0;font:600 clamp(37px,5vw,64px)/1.02 var(--display);letter-spacing:-.07em}
-.creator-note p{max-width:520px;margin:0 0 5px;color:#FFF0E9;font-size:17px;line-height:1.65}
-.creator-note a{display:inline-block;margin-top:var(--space-6);padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,.7);font-weight:700}
-.creator-note a:hover{color:#FFE0D5}
-.about{padding:var(--section-space) 0;background:var(--primary)}
-.about-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:var(--content-gap)}
-.about-copy p{max-width:680px;margin:0;color:var(--muted);font-size:clamp(18px,2vw,21px);line-height:1.65}
-.about-copy p+p{margin-top:var(--space-4);font-size:15px}
-.footer{border-top:1px solid var(--secondary-rule);padding:var(--space-6) 0;background:var(--secondary);color:var(--primary)}
-.footer-in{display:flex;align-items:center;justify-content:space-between;gap:var(--space-6)}
-.footer-brand{font:700 17px var(--display);letter-spacing:.05em}
-.footer-note{margin:0;color:#B9C0B7;font-size:13px}
-.footer-links{display:flex;gap:var(--space-6);font-size:13px;font-weight:600}
-.footer-links a:hover{color:#F3A58D}
-@media(max-width:960px){
- .hero-grid{grid-template-columns:1fr}
- .feature{max-width:680px}
- .heading-grid,.principles-grid,.about-grid{grid-template-columns:1fr;gap:var(--space-6)}
- .heading-grid{margin-bottom:var(--space-8)}
- .range{grid-template-columns:1fr 1fr}
- .range article:nth-child(3){border-left:0;border-top:1px solid #DDB8AA}
- .range article:nth-child(4){border-top:1px solid #DDB8AA}
- .creator-note-in{grid-template-columns:1fr;gap:var(--space-6)}
+.nav-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:var(--radius-pill);background:var(--secondary);color:var(--primary);font-size:13px;font-weight:700;transition:background .18s ease,transform .18s ease}
+.nav-cta:hover{background:var(--accent-deep);transform:translateY(-2px)}
+.menu-toggle{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--secondary);font-size:20px;cursor:pointer}
+/* Hero: editorial copy + a purposeful mini creative workspace */
+.hero{padding:clamp(65px,8vw,112px) 0 clamp(72px,8vw,108px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(440px,1.06fr);gap:var(--content);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 var(--s6);color:var(--muted);font:500 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.eyebrow::before{content:"";width:9px;height:9px;flex:none;background:var(--accent);border-radius:3px 3px 3px 0;transform:rotate(-12deg)}
+h1{max-width:10.5ch;margin:0;font:600 clamp(58px,7vw,96px)/.94 var(--display);letter-spacing:-.085em;text-wrap:balance}
+h1 .highlight{color:var(--accent);white-space:nowrap}
+.hero-copy{max-width:510px;margin:var(--s6) 0 0;color:#555E55;font-size:clamp(17px,1.55vw,19px);line-height:1.72;text-wrap:pretty}
+.hero-actions{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s8)}
+.button-primary{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 23px;border-radius:var(--radius-pill);background:var(--accent);color:var(--secondary);font-weight:700;font-size:14px;box-shadow:0 8px 20px rgba(222,91,58,.16);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.button-primary:hover{transform:translateY(-3px);box-shadow:0 13px 28px rgba(222,91,58,.24);background:#E96B4B}
+.button-primary svg{width:16px;height:16px}
+.button-text{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 4px;color:var(--secondary);font-size:14px;font-weight:700}
+.button-text span{transition:transform .18s ease}
+.button-text:hover{color:var(--accent-deep)}.button-text:hover span{transform:translateX(4px)}
+.hero-aside{margin-top:var(--s6);color:var(--quiet);font-size:12px;letter-spacing:.01em}
+/* Illustration is a small visual index of actual creative disciplines */
+.playground{position:relative;min-height:500px;padding:25px;background:var(--accent-soft);border-radius:34px 34px 34px 10px;isolation:isolate}
+.playground::before{content:"";position:absolute;inset:12px;border:1px solid rgba(126,51,36,.13);border-radius:25px 25px 25px 7px;pointer-events:none}
+.playground-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px;padding:1px 4px 0}
+.playground-label{color:var(--accent-deep);font:500 10px var(--mono);letter-spacing:.15em;text-transform:uppercase}
+.playground-dots{display:flex;gap:5px}.playground-dots i{width:6px;height:6px;border-radius:50%;background:rgba(126,51,36,.28)}.playground-dots i:first-child{background:var(--accent)}
+.canvas-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:230px 160px;gap:13px}
+.art-card{position:relative;overflow:hidden;border-radius:17px;background:var(--primary-light)}
+.poster-card{grid-row:1/3;display:flex;align-items:center;justify-content:center;background:#E7B5A4}
+.poster-card svg{width:100%;height:100%}
+.poster-caption{position:absolute;left:16px;right:16px;bottom:13px;display:flex;justify-content:space-between;gap:10px;color:var(--accent-deep);font:10px var(--mono);letter-spacing:.08em}
+.motion-card{padding:13px;background:#D6DDC9}
+.card-meta{display:flex;align-items:center;justify-content:space-between;color:#4D5849;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.video-frame{position:relative;height:146px;margin-top:10px;overflow:hidden;border-radius:10px;background:#A6B49A}
+.video-frame svg{width:100%;height:100%}
+.play-button{position:absolute;left:50%;top:50%;width:36px;height:36px;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;background:var(--primary-light);color:var(--secondary)}
+.play-button svg{width:13px;height:13px;margin-left:2px}
+.sound-card{padding:14px;background:var(--secondary);color:var(--primary)}
+.sound-card .card-meta{color:#D8CFC2}
+.waveform{height:82px;display:flex;align-items:center;justify-content:space-between;gap:3px;margin-top:9px}
+.waveform i{width:4px;max-height:100%;border-radius:5px;background:var(--accent)}
+.sound-bottom{display:flex;justify-content:space-between;margin-top:8px;color:#C6C0B5;font:9px var(--mono)}
+.playground-note{position:absolute;right:-13px;bottom:29px;z-index:2;padding:12px 17px;border:2px solid var(--primary);border-radius:var(--radius-pill);background:var(--accent);color:var(--secondary);font:600 12px var(--display);transform:rotate(4deg);box-shadow:0 7px 17px rgba(49,36,29,.12)}
+/* Small reassurance row */
+.reassurance{padding:19px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--primary-light)}
+.reassurance-in{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.reassurance p{margin:0;color:var(--muted);font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.reassurance-list{display:flex;align-items:center;gap:clamp(15px,3vw,36px);flex-wrap:wrap}
+.reassurance-list span{display:inline-flex;align-items:center;gap:8px;color:#485149;font-size:13px;font-weight:600}
+.reassurance-list span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+/* Disciplines */
+.section{padding:var(--section) 0}
+.section-heading{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--content);align-items:end;margin-bottom:42px}
+.kicker{margin:0 0 13px;color:var(--accent-deep);font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.section-heading h2,.principles-intro h2,.about-heading h2{margin:0;font:600 clamp(36px,4.5vw,58px)/1.02 var(--display);letter-spacing:-.07em;text-wrap:balance}
+.section-heading>p{max-width:530px;margin:0 0 4px;color:var(--muted);font-size:16px;line-height:1.75;text-wrap:pretty}
+.discipline-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.discipline{min-width:0;overflow:hidden;border:1px solid rgba(73,67,57,.09);border-radius:19px;background:var(--primary-light);transition:transform .2s ease,box-shadow .2s ease}
+.discipline:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(55,46,35,.08)}
+.discipline-visual{height:165px;display:grid;place-items:center;overflow:hidden}
+.discipline-visual svg{width:100%;height:100%}
+.discipline-copy{padding:19px 19px 21px}
+.discipline-number{display:block;margin-bottom:11px;color:var(--quiet);font:10px var(--mono);letter-spacing:.1em}
+.discipline h3{margin:0;font:600 19px/1.2 var(--display);letter-spacing:-.045em}
+.discipline p{margin:9px 0 0;color:var(--muted);font-size:13px;line-height:1.65;text-wrap:pretty}
+/* Product feature */
+.product-section{padding:0 0 var(--section)}
+.product-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr .9fr;gap:50px;align-items:center;padding:clamp(30px,5vw,65px);border-radius:30px;background:var(--secondary);color:var(--primary)}
+.product-panel::after{content:"";position:absolute;right:-90px;top:-130px;width:360px;height:360px;border:1px solid rgba(243,238,229,.14);border-radius:50%;box-shadow:0 0 0 30px rgba(243,238,229,.025),0 0 0 70px rgba(243,238,229,.025);pointer-events:none}
+.product-content{position:relative;z-index:1}
+.product-eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 18px;color:#D8B7A9;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.product-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.product-content h2{max-width:8ch;margin:0;font:600 clamp(42px,5vw,65px)/.98 var(--display);letter-spacing:-.075em}
+.product-content h2 span{color:#F18B6D}
+.product-description{max-width:470px;margin:20px 0 0;color:#D0D4CD;font-size:15px;line-height:1.75}
+.product-capabilities{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.product-capabilities span{padding:7px 11px;border:1px solid #566057;border-radius:var(--radius-pill);color:#E2E5DE;font:10px var(--mono);letter-spacing:.07em}
+.product-action{display:inline-flex;align-items:center;gap:9px;margin-top:30px;color:#F18B6D;font-size:13px;font-weight:700}
+.product-action span{transition:transform .18s ease}.product-action:hover span{transform:translateX(4px)}
+.product-art{position:relative;z-index:1;min-height:300px;display:grid;place-items:center}
+.product-window{width:min(100%,390px);padding:14px;border:1px solid #596159;border-radius:18px;background:#303730;box-shadow:0 24px 50px rgba(0,0,0,.2);transform:rotate(2deg)}
+.window-bar{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 13px;color:#BFC6BD;font:9px var(--mono);letter-spacing:.1em}
+.window-dots{display:flex;gap:5px}.window-dots i{width:6px;height:6px;border-radius:50%;background:#778176}.window-dots i:first-child{background:var(--accent)}
+.window-canvas{display:grid;grid-template-columns:1fr 82px;gap:9px}
+.window-art{min-height:202px;display:grid;place-items:center;overflow:hidden;border-radius:9px;background:#E7B5A4}
+.window-art svg{width:100%;height:100%}
+.window-tools{display:flex;flex-direction:column;gap:7px}
+.tool-line{height:28px;border-radius:6px;background:#414B42}
+.tool-line:first-child{height:40px;background:var(--accent)}
+.tool-line:last-child{margin-top:auto;height:55px;background:#B9C6AA}
+.product-caption{position:absolute;left:2%;bottom:5px;color:#AEB6AC;font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase}
+/* Principles and breathing room */
+.principles{padding:var(--section) 0;background:var(--accent-soft)}
+.principles-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--content);align-items:start}
+.principles-intro h2{max-width:9ch}
+.principles-intro>p:last-child{max-width:31ch;margin:19px 0 0;color:#63584F;font-size:15px;line-height:1.75}
+.principle-list{border-top:1px solid rgba(126,51,36,.23)}
+.principle{display:grid;grid-template-columns:42px .7fr 1.3fr;gap:16px;align-items:start;padding:21px 0;border-bottom:1px solid rgba(126,51,36,.23)}
+.principle-index{padding-top:3px;color:var(--accent-deep);font:10px var(--mono)}
+.principle h3{margin:0;font:600 16px/1.35 var(--display);letter-spacing:-.025em}
+.principle p{max-width:43ch;margin:0;color:#62574F;font-size:13px;line-height:1.7}
+/* Closing note */
+.closing{padding:clamp(68px,8vw,105px) 0}
+.closing-card{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:36px;padding:clamp(30px,5vw,58px);border-radius:30px 30px 10px 30px;background:var(--accent);color:var(--secondary)}
+.closing-card::after{content:"✳";position:absolute;right:23%;top:-51px;color:rgba(255,255,255,.17);font:200px/1 var(--display);pointer-events:none}
+.closing-copy{position:relative;z-index:1;max-width:650px}
+.closing-copy p{margin:0 0 12px;color:#6C3022;font:500 10px var(--mono);letter-spacing:.15em;text-transform:uppercase}
+.closing-copy h2{margin:0;font:600 clamp(34px,4.5vw,56px)/1.02 var(--display);letter-spacing:-.07em;text-wrap:balance}
+.closing-link{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:var(--radius-pill);background:var(--secondary);color:var(--primary);font-size:13px;font-weight:700;transition:transform .18s ease,background .18s ease}
+.closing-link:hover{transform:translateY(-3px);background:var(--accent-deep)}
+/* About and footer */
+.about{padding:0 0 var(--section)}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--content);padding-top:var(--section);border-top:1px solid var(--line)}
+.about-heading h2{max-width:9ch}
+.about-copy p{max-width:620px;margin:0;color:#535D54;font-size:clamp(17px,1.7vw,20px);line-height:1.75;text-wrap:pretty}
+.about-copy p+p{margin-top:16px;color:var(--muted);font-size:14px}
+.footer{padding:27px 0;background:var(--secondary);color:var(--primary)}
+.footer-in{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.footer-brand{font:700 17px var(--display);letter-spacing:.06em}
+.footer-note{margin:0;color:#B9C0B7;font-size:12px}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap}
+.footer-links a{color:#D9DED6;font-size:12px;font-weight:600}
+.footer-links a:hover{color:#F18B6D}
+@media(max-width:1000px){
+ .hero-grid{grid-template-columns:1fr;gap:48px}
+ .hero-copy{max-width:590px}
+ .playground{width:min(100%,690px);margin-inline:auto}
+ .discipline-grid{grid-template-columns:repeat(2,1fr)}
+ .product-panel{grid-template-columns:1fr .85fr;gap:24px}
+ .section-heading{grid-template-columns:1fr;gap:18px;align-items:start}
+ .section-heading>p{max-width:640px}
 }
-@media(max-width:650px){
- .nav,.header-cta{display:none}
- .menu{display:block}
- .nav.open{display:flex;position:absolute;top:80px;left:0;right:0;z-index:5;flex-direction:column;align-items:stretch;gap:0;padding:var(--space-2) var(--gutter) var(--space-4);background:var(--primary);border-bottom:1px solid var(--rule)}
- .nav.open a{padding:var(--space-3) 0}
- .range{grid-template-columns:1fr}
- .range article{min-height:0;padding:var(--space-5)}
- .range article+article{border-left:0;border-top:1px solid #DDB8AA}
- .range .index{margin-bottom:var(--space-3)}
- .principle{grid-template-columns:1fr;gap:var(--space-2)}
- .footer-in{align-items:flex-start;flex-direction:column}
- .footer-links{flex-wrap:wrap;gap:var(--space-3) var(--space-5)}
- .feature-foot{flex-direction:column}
- .hero{padding-top:var(--space-16)}
+@media(max-width:760px){
+ .header-in{min-height:74px}
+ .nav,.nav-cta{display:none}
+ .menu-toggle{display:grid;place-items:center}
+ .nav.is-open{position:absolute;top:74px;left:0;right:0;display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:9px var(--gutter) 16px;background:var(--primary-light);border-bottom:1px solid var(--line);box-shadow:0 15px 24px rgba(37,42,38,.08)}
+ .nav.is-open a{padding:13px 0}
+ .hero{padding-top:64px}
+ .product-panel{grid-template-columns:1fr}
+ .product-art{min-height:280px}
+ .product-caption{left:0;bottom:0}
+ .principles-grid,.about-grid{grid-template-columns:1fr;gap:34px}
+ .principles-intro h2{max-width:12ch}
+ .closing-card{align-items:flex-start;flex-direction:column;gap:25px}
+ .closing-card::after{right:5%;top:-38px;font-size:160px}
 }
-
-/* Typography system: expressive display, quiet utility, comfortable reading. */
-:root{
-  --type-caption:clamp(.68rem,.68vw,.75rem);
-  --type-small:clamp(.82rem,.85vw,.9rem);
-  --type-body:1rem;
-  --type-lead:clamp(1.08rem,1.35vw,1.2rem);
-  --type-card-title:clamp(1.1rem,1.35vw,1.3rem);
-  --type-section-title:clamp(2.05rem,3.35vw,3.25rem);
-  --type-hero:clamp(3.55rem,6.8vw,6.1rem);
-  --leading-tight:1.02;
-  --leading-heading:1.1;
-  --leading-body:1.68;
-  --tracking-display:-.065em;
-  --tracking-heading:-.052em;
-  --tracking-body:-.012em;
+@media(max-width:540px){
+ :root{--gutter:20px;--section:70px}
+ .brand{font-size:17px}
+ .brand-mark{width:31px;height:31px}
+ h1{font-size:clamp(54px,13.5vw,72px);max-width:10ch}
+ .hero{padding-top:54px}
+ .hero-grid{gap:38px}
+ .hero-copy{font-size:16px}
+ .hero-actions{gap:12px}
+ .button-primary{min-height:50px;padding:0 19px}
+ .playground{min-height:0;padding:17px;border-radius:24px 24px 24px 8px}
+ .playground::before{inset:8px;border-radius:18px 18px 18px 5px}
+ .canvas-grid{grid-template-columns:1fr 1fr;grid-template-rows:178px 128px;gap:9px}
+ .poster-card{grid-row:1/3}
+ .motion-card,.sound-card{padding:9px}
+ .video-frame{height:105px;margin-top:9px}
+ .waveform{height:62px;gap:2px}
+ .waveform i{width:3px}
+ .playground-note{right:-7px;bottom:15px;padding:9px 12px;font-size:10px}
+ .reassurance-in{align-items:flex-start;flex-direction:column}
+ .reassurance-list{gap:12px 18px}
+ .section-heading{margin-bottom:27px}
+ .section-heading h2,.principles-intro h2,.about-heading h2{font-size:clamp(35px,9vw,46px)}
+ .discipline-grid{gap:10px}
+ .discipline-visual{height:125px}
+ .discipline-copy{padding:14px 13px 17px}
+ .discipline h3{font-size:16px}
+ .discipline p{font-size:12px}
+ .discipline-number{margin-bottom:8px}
+ .product-panel{padding:27px 21px;border-radius:23px}
+ .product-content h2{font-size:51px}
+ .product-description{font-size:14px}
+ .product-art{min-height:235px}
+ .window-canvas{grid-template-columns:1fr 58px}
+ .window-art{min-height:160px}
+ .principle{grid-template-columns:28px 1fr;gap:10px;padding:17px 0}
+ .principle p{grid-column:2}
+ .closing-card{padding:28px 23px;border-radius:24px 24px 8px 24px}
+ .closing-copy h2{font-size:38px}
+ .footer-in{align-items:flex-start;flex-direction:column;gap:15px}
+ .footer-links{gap:13px 18px}
 }
-body{
-  font-size:var(--type-body);
-  line-height:var(--leading-body);
-  letter-spacing:var(--tracking-body);
-  word-spacing:.012em;
-  font-kerning:normal;
-  font-optical-sizing:auto;
-  font-feature-settings:"kern" 1,"liga" 1;
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
-h1,.heading-grid h2,.principles h2,.creator-note h2,.about h2,.feature h3{
-  font-family:var(--display);
-  font-weight:600;
-  font-kerning:normal;
-  text-wrap:balance;
-}
-h1{
-  max-width:13ch;
-  font-size:var(--type-hero);
-  line-height:.98;
-  letter-spacing:-.072em;
-  word-spacing:-.035em;
-}
-h1 span{display:block}
-.eyebrow{
-  font-size:var(--type-caption);
-  line-height:1.5;
-  letter-spacing:.115em;
-  word-spacing:.055em;
-}
-.intro{
-  max-width:36rem;
-  font-size:var(--type-lead);
-  line-height:1.68;
-  letter-spacing:-.018em;
-  word-spacing:.012em;
-  text-wrap:pretty;
-}
-.nav a,.header-cta,.primary,.secondary-link{
-  font-size:var(--type-small);
-  line-height:1.25;
-  letter-spacing:-.012em;
-}
-.brand{font-size:1.12rem;letter-spacing:.065em}
-.feature-head h2{
-  font-size:.98rem;
-  line-height:1.35;
-  letter-spacing:-.025em;
-}
-.meta{
-  font-size:var(--type-caption);
-  line-height:1.4;
-  letter-spacing:.075em;
-  text-align:right;
-}
-.feature h3{
-  font-size:clamp(2.15rem,3.45vw,2.8rem);
-  line-height:1;
-  letter-spacing:-.07em;
-  word-spacing:-.025em;
-}
-.feature-copy{
-  max-width:34rem;
-  font-size:var(--type-small);
-  line-height:1.7;
-  letter-spacing:-.008em;
-  text-wrap:pretty;
-}
-.feature-tags span{
-  font-size:var(--type-caption);
-  line-height:1.25;
-  letter-spacing:.09em;
-}
-.feature-foot{
-  font-size:var(--type-caption);
-  line-height:1.6;
-  letter-spacing:.025em;
-}
-.heading-grid h2,.principles h2,.about h2{
-  font-size:var(--type-section-title);
-  line-height:1.08;
-  letter-spacing:var(--tracking-display);
-  word-spacing:-.022em;
-}
-.heading-grid p{
-  max-width:39rem;
-  font-size:1.05rem;
-  line-height:1.72;
-  letter-spacing:-.012em;
-  text-wrap:pretty;
-}
-.range h3{
-  font-size:var(--type-card-title);
-  line-height:1.22;
-  letter-spacing:-.04em;
-  text-wrap:balance;
-}
-.range p{
-  max-width:31ch;
-  font-size:var(--type-small);
-  line-height:1.68;
-  letter-spacing:-.008em;
-  text-wrap:pretty;
-}
-.range .index{
-  font-size:var(--type-caption);
-  line-height:1.4;
-  letter-spacing:.12em;
-}
-.principles-intro p{
-  max-width:34ch;
-  font-size:var(--type-lead);
-  line-height:1.68;
-  letter-spacing:-.015em;
-  text-wrap:pretty;
-}
-.principle h3{
-  font-size:.98rem;
-  line-height:1.4;
-  letter-spacing:-.025em;
-  text-wrap:balance;
-}
-.principle p{
-  max-width:48ch;
-  font-size:var(--type-small);
-  line-height:1.7;
-  letter-spacing:-.008em;
-  text-wrap:pretty;
-}
-.creator-note h2{
-  font-size:clamp(2.45rem,4.65vw,4.05rem);
-  line-height:1.035;
-  letter-spacing:-.07em;
-  word-spacing:-.03em;
-}
-.creator-note p{
-  max-width:37ch;
-  font-size:var(--type-lead);
-  line-height:1.68;
-  letter-spacing:-.014em;
-  text-wrap:pretty;
-}
-.creator-note a{
-  font-size:var(--type-small);
-  letter-spacing:-.01em;
-}
-.about h2{max-width:12ch}
-.about-copy p{
-  font-size:var(--type-lead);
-  line-height:1.72;
-  letter-spacing:-.015em;
-  text-wrap:pretty;
-}
-.about-copy p+p{
-  font-size:var(--type-small);
-  line-height:1.72;
-  letter-spacing:0;
-}
-.footer-brand{font-size:1rem;letter-spacing:.075em}
-.footer-note,.footer-links{
-  font-size:var(--type-small);
-  line-height:1.55;
-  letter-spacing:-.005em;
-}
-@media(max-width:960px){
-  :root{--type-hero:clamp(3.45rem,9vw,5.6rem);--type-section-title:clamp(2rem,5.2vw,2.8rem)}
-  h1{max-width:12ch}
-  .about h2{max-width:16ch}
-}
-@media(max-width:650px){
-  :root{--type-hero:clamp(3.25rem,15vw,4.65rem);--type-section-title:clamp(1.95rem,9vw,2.55rem)}
-  body{line-height:1.66}
-  h1{max-width:11.5ch;line-height:.99;letter-spacing:-.068em}
-  .eyebrow{max-width:30ch;line-height:1.65}
-  .intro{font-size:1.08rem;line-height:1.65}
-  .heading-grid p{font-size:1rem;line-height:1.7}
-  .feature-head{align-items:flex-start}
-  .feature-head h2{max-width:20ch}
-  .meta{max-width:13ch}
-  .feature h3{font-size:2.35rem}
-  .range h3{font-size:1.15rem}
-  .creator-note h2{font-size:clamp(2.55rem,11vw,3.35rem)}
-  .creator-note p{font-size:1.08rem}
-}
-
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="header">
  <div class="shell header-in">
   <a class="brand" href="#top" aria-label="TASIMAS home">
-   <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 4h32v32H4z" stroke="currentColor" stroke-width="2"/><path d="M10 11h20v5H22v13h-5V16h-7z" fill="currentColor"/><path d="M25 24h5v5h-5z" fill="var(--accent)"/></svg>
+   <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 4h32v32H4z" stroke="currentColor" stroke-width="2"/><path d="M10 11h20v5H22v13h-5V16h-7z" fill="currentColor"/><path d="M25 24h5v5h-5z" fill="var(--accent)"/></svg>
    TASIMAS
   </a>
-  <nav class="nav" id="nav" aria-label="Main navigation"><a href="#creative-work">Creative work</a><a href="#tacos">TACOS</a><a href="#approach">Our approach</a><a href="#about">About</a></nav>
-  <a class="header-cta" href="#tacos">Meet TACOS</a>
-  <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">☰</button>
+  <nav class="nav" id="primary-navigation" aria-label="Primary navigation">
+   <a href="#creative-work">Explore</a><a href="#tacos">TACOS</a><a href="#approach">Our vibe</a><a href="#about">About</a>
+  </nav>
+  <a class="nav-cta" href="#tacos">Meet your new toolbox <span aria-hidden="true">↗</span></a>
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">☰</button>
  </div>
 </header>
-<main id="top">
- <section class="hero shell" aria-labelledby="page-title">
+<main id="main">
+ <section class="hero shell" id="top" aria-labelledby="page-title">
   <div class="hero-grid">
-   <div>
-    <p class="eyebrow">Creative software · Made for makers</p>
-    <h1 id="page-title"><span>Make room for</span><span>your next</span><span class="accent">big idea.</span></h1>
-    <p class="intro">TASIMAS makes creative software for people who turn ideas into images, films, sound, and design. Tools should support the work—not get in its way.</p>
-    <div class="actions"><a class="primary" href="#tacos">Explore TACOS</a><a class="secondary-link" href="#creative-work">What we're making</a></div>
-   </div>
-   <aside class="feature" id="tacos">
-    <div class="feature-head"><h2>The creative suite we're building</h2><span class="meta">TACOS / IN DEVELOPMENT</span></div>
-    <div class="feature-body">
-     <div class="product-mark" aria-hidden="true"><svg viewBox="0 0 52 52" fill="none"><path d="M8 9h17v17H8zM27 9h17v17H27zM8 28h17v15H8z" stroke="white" stroke-width="2"/><path d="M28 28h16v15H28z" fill="white"/><path d="m32 36 4-4 4 4-4 4z" fill="var(--accent)"/></svg></div>
-     <h3>TACOS</h3>
-     <p class="feature-copy">One creative environment for visual design, image-making, video, audio, and music production. Built around the way creative work moves between disciplines.</p>
-     <div class="feature-tags"><span>IMAGE</span><span>VIDEO</span><span>AUDIO</span><span>MUSIC</span><span>DESIGN</span></div>
+   <div class="hero-text">
+    <p class="eyebrow">A little studio for big ideas</p>
+    <h1 id="page-title">Make a little noise. <span class="highlight">Make something</span> wonderful.</h1>
+    <p class="hero-copy">Images, films, sounds, designs, happy accidents. TASIMAS is making creative software for people who like bringing ideas to life—and seeing where they wander.</p>
+    <div class="hero-actions">
+     <a class="button-primary" href="#tacos">Come meet TACOS <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+     <a class="button-text" href="#creative-work">Have a look around <span aria-hidden="true">→</span></a>
     </div>
-    <div class="feature-foot"><span>Taking shape at TASIMAS.</span><a href="https://github.com/tasimas-com">Follow the work on GitHub ↗</a></div>
-   </aside>
+    <p class="hero-aside">No rulebook. No rush. Just room to make.</p>
+   </div>
+   <div class="playground" role="img" aria-label="A playful preview of creative work: a colorful poster, a video frame, and an audio waveform.">
+    <div class="playground-top"><span class="playground-label">A peek inside the creative process</span><span class="playground-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="canvas-grid" aria-hidden="true">
+     <div class="art-card poster-card">
+      <svg viewBox="0 0 280 405" preserveAspectRatio="xMidYMid slice">
+       <rect width="280" height="405" fill="#E6B09C"/>
+       <circle cx="145" cy="161" r="102" fill="#F3D9A7"/>
+       <path d="M0 297Q66 234 124 288T280 276V405H0Z" fill="#62735D"/>
+       <path d="M0 340Q70 290 135 342T280 315V405H0Z" fill="#354638"/>
+       <path d="M145 52c-12 31-12 50 0 78 12-28 12-47 0-78ZM239 161c-31-12-50-12-78 0 28 12 47 12 78 0ZM145 270c12-31 12-50 0-78-12 28-12 47 0 78ZM51 161c31 12 50 12 78 0-28-12-47-12-78 0Z" fill="#DE5B3A"/>
+       <circle cx="145" cy="161" r="28" fill="#252A26"/>
+       <path d="M45 40h43M45 48h27M208 350h28" stroke="#7E3324" stroke-width="3" stroke-linecap="round"/>
+       <text x="20" y="29" font-family="monospace" font-size="9" letter-spacing="2" fill="#7E3324">STUDY / 001</text>
+      </svg>
+      <div class="poster-caption"><span>COLOUR STUDY</span><span>01—04</span></div>
+     </div>
+     <div class="art-card motion-card">
+      <div class="card-meta"><span>Moving image</span><span>00:12</span></div>
+      <div class="video-frame">
+       <svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice">
+        <rect width="200" height="110" fill="#A6B49A"/>
+        <circle cx="154" cy="25" r="15" fill="#F3D9A7"/>
+        <path d="M0 80 50 27l35 38 28-25 87 70H0Z" fill="#536B55"/>
+        <path d="M0 91 70 54l43 39 32-18 55 27H0Z" fill="#344D3B"/>
+        <path d="M23 0v110M31 0v110" stroke="#D6DDC9" stroke-opacity=".4"/>
+       </svg>
+       <span class="play-button"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></span>
+      </div>
+     </div>
+     <div class="art-card sound-card">
+      <div class="card-meta"><span>Sound sketch</span><span>♪</span></div>
+      <div class="waveform" aria-hidden="true"><i style="height:20%"></i><i style="height:37%"></i><i style="height:64%"></i><i style="height:42%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:94%"></i><i style="height:48%"></i><i style="height:68%"></i><i style="height:35%"></i><i style="height:82%"></i><i style="height:52%"></i><i style="height:30%"></i><i style="height:66%"></i><i style="height:42%"></i><i style="height:24%"></i><i style="height:58%"></i><i style="height:32%"></i><i style="height:72%"></i><i style="height:39%"></i></div>
+      <div class="sound-bottom"><span>0:18</span><span>IDEA_07.wav</span></div>
+     </div>
+    </div>
+    <span class="playground-note" aria-hidden="true">Made for happy accidents ✳</span>
+   </div>
   </div>
  </section>
- <section class="section" id="creative-work" aria-labelledby="creative-work-title">
-  <div class="shell">
-   <div class="heading-grid">
-    <h2 id="creative-work-title">Creative work rarely stays in one lane.</h2>
-    <p>A sketch can become an illustration. An edit needs sound. A song needs artwork. We care about the whole creative process, and the tools that help ideas travel from one medium to another.</p>
+ <section class="reassurance" aria-label="Creative disciplines">
+  <div class="shell reassurance-in">
+   <p>Whatever your medium</p>
+   <div class="reassurance-list"><span>Image</span><span>Video</span><span>Audio</span><span>Music</span><span>Design</span></div>
+  </div>
+ </section>
+ <section class="section shell" id="creative-work" aria-labelledby="creative-title">
+  <div class="section-heading">
+   <div><p class="kicker">Pick your playground</p><h2 id="creative-title">A bunch of ways to make something.</h2></div>
+   <p>Creative work doesn't sit still. It jumps between mediums, changes its mind, and occasionally turns into something completely different. We like that.</p>
+  </div>
+  <div class="discipline-grid">
+   <article class="discipline">
+    <div class="discipline-visual" style="background:#E8B9A8" aria-hidden="true">
+     <svg viewBox="0 0 260 165" fill="none"><rect x="76" y="16" width="108" height="133" rx="5" fill="#F8E9D6" transform="rotate(-8 76 16)"/><path d="M93 38 154 28l31 52-52 45-39-43z" fill="#DE5B3A"/><circle cx="148" cy="72" r="22" fill="#F1CE8C"/><path d="m103 105 31-31 39 24-28 29z" fill="#63745D"/><path d="M37 126h50M45 136h34" stroke="#7E3324" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="discipline-copy"><span class="discipline-number">01 / IMAGE</span><h3>Make it visual.</h3><p>Illustration, image editing, compositing, and visual experiments.</p></div>
+   </article>
+   <article class="discipline">
+    <div class="discipline-visual" style="background:#D7DFCE" aria-hidden="true">
+     <svg viewBox="0 0 260 165" fill="none"><rect x="37" y="25" width="186" height="115" rx="8" fill="#F8E9D6"/><rect x="48" y="36" width="164" height="91" rx="4" fill="#9CAB8B"/><circle cx="172" cy="59" r="15" fill="#F3D9A7"/><path d="M48 108 96 63l37 40 26-24 53 51H48z" fill="#5A7158"/><path d="M48 116h164" stroke="#344638" stroke-width="3"/><circle cx="130" cy="116" r="8" fill="#DE5B3A"/></svg>
+    </div>
+    <div class="discipline-copy"><span class="discipline-number">02 / VIDEO</span><h3>Give it motion.</h3><p>Editing, motion graphics, timing, titles, and storytelling.</p></div>
+   </article>
+   <article class="discipline">
+    <div class="discipline-visual" style="background:#D7D8E2" aria-hidden="true">
+     <svg viewBox="0 0 260 165" fill="none"><rect x="32" y="28" width="196" height="109" rx="9" fill="#292F2B"/><path d="M48 81h9l7-22 9 49 10-69 10 88 10-59 8 29 9-43 9 57 10-39 9 22h8l9-30 9 45 9-28h12" stroke="#E57A58" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 118h164" stroke="#647064" stroke-width="1"/></svg>
+    </div>
+    <div class="discipline-copy"><span class="discipline-number">03 / AUDIO</span><h3>Find the sound.</h3><p>Recording, editing, sound design, mixing, and production.</p></div>
+   </article>
+   <article class="discipline">
+    <div class="discipline-visual" style="background:#EAD7A9" aria-hidden="true">
+     <svg viewBox="0 0 260 165" fill="none"><rect x="46" y="19" width="168" height="127" rx="4" fill="#F9F1DF"/><path d="M62 36h53v7H62z" fill="#252A26"/><path d="M62 51h98v3H62zM62 59h77v3H62z" fill="#A5A18F"/><path d="M62 80h64v48H62z" fill="#DE5B3A"/><path d="M137 80h60v48h-60z" fill="#63745D"/><circle cx="167" cy="104" r="15" fill="#F0D6CB"/><path d="M147 140h48" stroke="#252A26" stroke-width="3"/></svg>
+    </div>
+    <div class="discipline-copy"><span class="discipline-number">04 / DESIGN</span><h3>Make it make sense.</h3><p>Typography, layout, visual systems, and finished compositions.</p></div>
+   </article>
+  </div>
+ </section>
+ <section class="product-section shell" id="tacos" aria-labelledby="tacos-title">
+  <div class="product-panel">
+   <div class="product-content">
+    <p class="product-eyebrow">A big idea in the works</p>
+    <h2 id="tacos-title">Meet <span>TACOS.</span></h2>
+    <p class="product-description">A creative environment we're building for image, video, audio, music, and design. One home for all the different directions an idea can take.</p>
+    <div class="product-capabilities"><span>IMAGE</span><span>VIDEO</span><span>AUDIO</span><span>MUSIC</span><span>DESIGN</span></div>
+    <a class="product-action" href="https://github.com/tasimas-com">Follow the making of it <span aria-hidden="true">→</span></a>
    </div>
-   <div class="range">
-    <article><span class="index">IMAGE</span><h3>Make the visual</h3><p>Illustration, image editing, compositing, and visual exploration.</p></article>
-    <article><span class="index">VIDEO</span><h3>Shape the story</h3><p>Editing, motion, timing, titles, and the rhythm of a sequence.</p></article>
-    <article><span class="index">AUDIO</span><h3>Work with sound</h3><p>Recording, editing, sound design, mixing, and production.</p></article>
-    <article><span class="index">DESIGN</span><h3>Bring it together</h3><p>Typography, layout, illustration systems, and finished compositions.</p></article>
+   <div class="product-art" role="img" aria-label="Illustration of a creative application window with a colorful design canvas and editing tools.">
+    <div class="product-window" aria-hidden="true">
+     <div class="window-bar"><span class="window-dots"><i></i><i></i><i></i></span><span>TACOS / UNTITLED PROJECT</span><span>— □ ×</span></div>
+     <div class="window-canvas">
+      <div class="window-art"><svg viewBox="0 0 260 205" fill="none"><rect width="260" height="205" fill="#E6B09C"/><circle cx="135" cy="91" r="57" fill="#F3D9A7"/><path d="M0 158Q68 108 128 157T260 142V205H0Z" fill="#63745D"/><path d="M0 181Q67 140 128 182T260 167V205H0Z" fill="#344638"/><path d="M135 25c-8 21-8 34 0 53 8-19 8-32 0-53ZM201 91c-21-8-34-8-53 0 19 8 32 8 53 0ZM135 157c8-21 8-34 0-53-8 19-8 32 0 53ZM69 91c21 8 34 8 53 0-19-8-32-8-53 0Z" fill="#DE5B3A"/><circle cx="135" cy="91" r="17" fill="#252A26"/></svg></div>
+      <div class="window-tools"><span class="tool-line"></span><span class="tool-line"></span><span class="tool-line"></span><span class="tool-line"></span><span class="tool-line"></span></div>
+     </div>
+    </div>
+    <span class="product-caption">ONE PROJECT / MANY POSSIBILITIES</span>
    </div>
   </div>
  </section>
  <section class="principles" id="approach" aria-labelledby="approach-title">
   <div class="shell principles-grid">
-   <div class="principles-intro"><h2 id="approach-title">Tools should respect the maker.</h2><p>Creative software is part of the process. It should give people control, stay out of the way, and make room for the unexpected.</p></div>
+   <div class="principles-intro"><p class="kicker">A few things we believe</p><h2 id="approach-title">Software should feel like a sidekick.</h2><p>Helpful, capable, and never the loudest thing in the room. The best part should always be what you're making.</p></div>
    <div class="principle-list">
-    <article class="principle"><h3>Keep the flow</h3><p>Good tools help people stay with an idea instead of constantly managing the application around it.</p></article>
-    <article class="principle"><h3>Give control back</h3><p>Make creative decisions visible and adjustable. The work belongs to the person making it.</p></article>
-    <article class="principle"><h3>Make depth approachable</h3><p>Powerful features should be understandable. Complexity should come from the work, not from needless friction.</p></article>
+    <article class="principle"><span class="principle-index">01</span><h3>Stay in the flow</h3><p>Fewer unnecessary interruptions. More time spent following the idea while it's still fresh.</p></article>
+    <article class="principle"><span class="principle-index">02</span><h3>Keep the controls</h3><p>Your work, your decisions. Tools should give you room to experiment and change your mind.</p></article>
+    <article class="principle"><span class="principle-index">03</span><h3>Leave room for play</h3><p>Not every experiment needs a purpose. Sometimes the happy accident is the whole point.</p></article>
    </div>
   </div>
  </section>
- <section class="creator-note" aria-labelledby="creator-note-title">
-  <div class="shell creator-note-in">
-   <h2 id="creator-note-title">Less wrestling with software. More making.</h2>
-   <div><p>Whether you work in pixels, frames, sound, or several at once, TASIMAS is here to build tools that take your craft seriously.</p><a href="#tacos">Get to know TACOS ↗</a></div>
+ <section class="closing shell" aria-labelledby="closing-title">
+  <div class="closing-card">
+   <div class="closing-copy"><p>To the curious, the restless, the makers</p><h2 id="closing-title">Your next idea called. It wants to play.</h2></div>
+   <a class="closing-link" href="#tacos">Let's make something <span aria-hidden="true">↗</span></a>
   </div>
  </section>
- <section class="about" id="about" aria-labelledby="about-title">
-  <div class="shell about-grid">
-   <h2 id="about-title">For the people behind the work.</h2>
-   <div class="about-copy"><p>TASIMAS is an independent software company creating tools for artists, designers, filmmakers, editors, musicians, and curious minds who like to make things.</p><p>We believe creative software can be capable without being intimidating, thoughtful without being precious, and ambitious without forgetting who it's for.</p></div>
+ <section class="about shell" id="about" aria-labelledby="about-title">
+  <div class="about-grid">
+   <div class="about-heading"><p class="kicker">A little about us</p><h2 id="about-title">Made with makers in mind.</h2></div>
+   <div class="about-copy"><p>TASIMAS is an independent software company creating tools for artists, designers, filmmakers, editors, musicians, and curious minds who like to make things.</p><p>We're here for the messy middle, the tiny details, the late-night idea, and the joy of getting something just right.</p></div>
   </div>
  </section>
 </main>
@@ -424,27 +402,29 @@ h1 span{display:block}
  <div class="shell footer-in">
   <a class="footer-brand" href="#top">TASIMAS</a>
   <p class="footer-note">Creative software for people who make things.</p>
-  <nav class="footer-links" aria-label="Footer"><a href="#creative-work">Creative work</a><a href="#about">About</a><a href="https://github.com/tasimas-com">GitHub</a><a href="#top">Back to top</a></nav>
+  <nav class="footer-links" aria-label="Footer navigation"><a href="#creative-work">Explore</a><a href="#tacos">TACOS</a><a href="#about">About</a><a href="https://github.com/tasimas-com">GitHub</a><a href="#top">Back to top ↑</a></nav>
  </div>
 </footer>
 <script>
-const button=document.getElementById('menu');
-const navigation=document.getElementById('nav');
-button.addEventListener('click',()=>{
- const open=navigation.classList.toggle('open');
- button.setAttribute('aria-expanded',String(open));
- button.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+const menuButton=document.getElementById('menu-toggle');
+const primaryNavigation=document.getElementById('primary-navigation');
+menuButton.addEventListener('click',()=>{
+ const expanded=menuButton.getAttribute('aria-expanded')==='true';
+ menuButton.setAttribute('aria-expanded',String(!expanded));
+ menuButton.setAttribute('aria-label',expanded?'Open navigation':'Close navigation');
+ primaryNavigation.classList.toggle('is-open',!expanded);
 });
-navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
- navigation.classList.remove('open');
- button.setAttribute('aria-expanded','false');
- button.setAttribute('aria-label','Open navigation');
+primaryNavigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+ primaryNavigation.classList.remove('is-open');
+ menuButton.setAttribute('aria-expanded','false');
+ menuButton.setAttribute('aria-label','Open navigation');
 }));
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape'){
-  navigation.classList.remove('open');
-  button.setAttribute('aria-expanded','false');
-  button.setAttribute('aria-label','Open navigation');
+  primaryNavigation.classList.remove('is-open');
+  menuButton.setAttribute('aria-expanded','false');
+  menuButton.setAttribute('aria-label','Open navigation');
+  menuButton.focus();
  }
 });
 </script>
