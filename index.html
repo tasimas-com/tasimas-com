@@ -146,6 +146,207 @@ h1 .accent{color:var(--accent)}
  .feature-foot{flex-direction:column}
  .hero{padding-top:var(--space-16)}
 }
+
+/* Typography system: expressive display, quiet utility, comfortable reading. */
+:root{
+  --type-caption:clamp(.68rem,.68vw,.75rem);
+  --type-small:clamp(.82rem,.85vw,.9rem);
+  --type-body:1rem;
+  --type-lead:clamp(1.08rem,1.35vw,1.2rem);
+  --type-card-title:clamp(1.1rem,1.35vw,1.3rem);
+  --type-section-title:clamp(2.05rem,3.35vw,3.25rem);
+  --type-hero:clamp(3.55rem,6.8vw,6.1rem);
+  --leading-tight:1.02;
+  --leading-heading:1.1;
+  --leading-body:1.68;
+  --tracking-display:-.065em;
+  --tracking-heading:-.052em;
+  --tracking-body:-.012em;
+}
+body{
+  font-size:var(--type-body);
+  line-height:var(--leading-body);
+  letter-spacing:var(--tracking-body);
+  word-spacing:.012em;
+  font-kerning:normal;
+  font-optical-sizing:auto;
+  font-feature-settings:"kern" 1,"liga" 1;
+}
+h1,.heading-grid h2,.principles h2,.creator-note h2,.about h2,.feature h3{
+  font-family:var(--display);
+  font-weight:600;
+  font-kerning:normal;
+  text-wrap:balance;
+}
+h1{
+  max-width:13ch;
+  font-size:var(--type-hero);
+  line-height:.98;
+  letter-spacing:-.072em;
+  word-spacing:-.035em;
+}
+h1 span{display:block}
+.eyebrow{
+  font-size:var(--type-caption);
+  line-height:1.5;
+  letter-spacing:.115em;
+  word-spacing:.055em;
+}
+.intro{
+  max-width:36rem;
+  font-size:var(--type-lead);
+  line-height:1.68;
+  letter-spacing:-.018em;
+  word-spacing:.012em;
+  text-wrap:pretty;
+}
+.nav a,.header-cta,.primary,.secondary-link{
+  font-size:var(--type-small);
+  line-height:1.25;
+  letter-spacing:-.012em;
+}
+.brand{font-size:1.12rem;letter-spacing:.065em}
+.feature-head h2{
+  font-size:.98rem;
+  line-height:1.35;
+  letter-spacing:-.025em;
+}
+.meta{
+  font-size:var(--type-caption);
+  line-height:1.4;
+  letter-spacing:.075em;
+  text-align:right;
+}
+.feature h3{
+  font-size:clamp(2.15rem,3.45vw,2.8rem);
+  line-height:1;
+  letter-spacing:-.07em;
+  word-spacing:-.025em;
+}
+.feature-copy{
+  max-width:34rem;
+  font-size:var(--type-small);
+  line-height:1.7;
+  letter-spacing:-.008em;
+  text-wrap:pretty;
+}
+.feature-tags span{
+  font-size:var(--type-caption);
+  line-height:1.25;
+  letter-spacing:.09em;
+}
+.feature-foot{
+  font-size:var(--type-caption);
+  line-height:1.6;
+  letter-spacing:.025em;
+}
+.heading-grid h2,.principles h2,.about h2{
+  font-size:var(--type-section-title);
+  line-height:1.08;
+  letter-spacing:var(--tracking-display);
+  word-spacing:-.022em;
+}
+.heading-grid p{
+  max-width:39rem;
+  font-size:1.05rem;
+  line-height:1.72;
+  letter-spacing:-.012em;
+  text-wrap:pretty;
+}
+.range h3{
+  font-size:var(--type-card-title);
+  line-height:1.22;
+  letter-spacing:-.04em;
+  text-wrap:balance;
+}
+.range p{
+  max-width:31ch;
+  font-size:var(--type-small);
+  line-height:1.68;
+  letter-spacing:-.008em;
+  text-wrap:pretty;
+}
+.range .index{
+  font-size:var(--type-caption);
+  line-height:1.4;
+  letter-spacing:.12em;
+}
+.principles-intro p{
+  max-width:34ch;
+  font-size:var(--type-lead);
+  line-height:1.68;
+  letter-spacing:-.015em;
+  text-wrap:pretty;
+}
+.principle h3{
+  font-size:.98rem;
+  line-height:1.4;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
+.principle p{
+  max-width:48ch;
+  font-size:var(--type-small);
+  line-height:1.7;
+  letter-spacing:-.008em;
+  text-wrap:pretty;
+}
+.creator-note h2{
+  font-size:clamp(2.45rem,4.65vw,4.05rem);
+  line-height:1.035;
+  letter-spacing:-.07em;
+  word-spacing:-.03em;
+}
+.creator-note p{
+  max-width:37ch;
+  font-size:var(--type-lead);
+  line-height:1.68;
+  letter-spacing:-.014em;
+  text-wrap:pretty;
+}
+.creator-note a{
+  font-size:var(--type-small);
+  letter-spacing:-.01em;
+}
+.about h2{max-width:12ch}
+.about-copy p{
+  font-size:var(--type-lead);
+  line-height:1.72;
+  letter-spacing:-.015em;
+  text-wrap:pretty;
+}
+.about-copy p+p{
+  font-size:var(--type-small);
+  line-height:1.72;
+  letter-spacing:0;
+}
+.footer-brand{font-size:1rem;letter-spacing:.075em}
+.footer-note,.footer-links{
+  font-size:var(--type-small);
+  line-height:1.55;
+  letter-spacing:-.005em;
+}
+@media(max-width:960px){
+  :root{--type-hero:clamp(3.45rem,9vw,5.6rem);--type-section-title:clamp(2rem,5.2vw,2.8rem)}
+  h1{max-width:12ch}
+  .about h2{max-width:16ch}
+}
+@media(max-width:650px){
+  :root{--type-hero:clamp(3.25rem,15vw,4.65rem);--type-section-title:clamp(1.95rem,9vw,2.55rem)}
+  body{line-height:1.66}
+  h1{max-width:11.5ch;line-height:.99;letter-spacing:-.068em}
+  .eyebrow{max-width:30ch;line-height:1.65}
+  .intro{font-size:1.08rem;line-height:1.65}
+  .heading-grid p{font-size:1rem;line-height:1.7}
+  .feature-head{align-items:flex-start}
+  .feature-head h2{max-width:20ch}
+  .meta{max-width:13ch}
+  .feature h3{font-size:2.35rem}
+  .range h3{font-size:1.15rem}
+  .creator-note h2{font-size:clamp(2.55rem,11vw,3.35rem)}
+  .creator-note p{font-size:1.08rem}
+}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -162,11 +363,11 @@ h1 .accent{color:var(--accent)}
  </div>
 </header>
 <main id="top">
- <section class="hero shell">
+ <section class="hero shell" aria-labelledby="page-title">
   <div class="hero-grid">
    <div>
     <p class="eyebrow">Creative software · Made for makers</p>
-    <h1><span>Make room for</span><span>your next</span><span class="accent">big idea.</span></h1>
+    <h1 id="page-title"><span>Make room for</span><span>your next</span><span class="accent">big idea.</span></h1>
     <p class="intro">TASIMAS makes creative software for people who turn ideas into images, films, sound, and design. Tools should support the work—not get in its way.</p>
     <div class="actions"><a class="primary" href="#tacos">Explore TACOS</a><a class="secondary-link" href="#creative-work">What we're making</a></div>
    </div>
@@ -182,10 +383,10 @@ h1 .accent{color:var(--accent)}
    </aside>
   </div>
  </section>
- <section class="section" id="creative-work">
+ <section class="section" id="creative-work" aria-labelledby="creative-work-title">
   <div class="shell">
    <div class="heading-grid">
-    <h2>Creative work rarely stays in one lane.</h2>
+    <h2 id="creative-work-title">Creative work rarely stays in one lane.</h2>
     <p>A sketch can become an illustration. An edit needs sound. A song needs artwork. We care about the whole creative process, and the tools that help ideas travel from one medium to another.</p>
    </div>
    <div class="range">
@@ -196,9 +397,9 @@ h1 .accent{color:var(--accent)}
    </div>
   </div>
  </section>
- <section class="principles" id="approach">
+ <section class="principles" id="approach" aria-labelledby="approach-title">
   <div class="shell principles-grid">
-   <div class="principles-intro"><h2>Tools should respect the maker.</h2><p>Creative software is part of the process. It should give people control, stay out of the way, and make room for the unexpected.</p></div>
+   <div class="principles-intro"><h2 id="approach-title">Tools should respect the maker.</h2><p>Creative software is part of the process. It should give people control, stay out of the way, and make room for the unexpected.</p></div>
    <div class="principle-list">
     <article class="principle"><h3>Keep the flow</h3><p>Good tools help people stay with an idea instead of constantly managing the application around it.</p></article>
     <article class="principle"><h3>Give control back</h3><p>Make creative decisions visible and adjustable. The work belongs to the person making it.</p></article>
@@ -206,15 +407,15 @@ h1 .accent{color:var(--accent)}
    </div>
   </div>
  </section>
- <section class="creator-note">
+ <section class="creator-note" aria-labelledby="creator-note-title">
   <div class="shell creator-note-in">
-   <h2>Less wrestling with software. More making.</h2>
+   <h2 id="creator-note-title">Less wrestling with software. More making.</h2>
    <div><p>Whether you work in pixels, frames, sound, or several at once, TASIMAS is here to build tools that take your craft seriously.</p><a href="#tacos">Get to know TACOS ↗</a></div>
   </div>
  </section>
- <section class="about" id="about">
+ <section class="about" id="about" aria-labelledby="about-title">
   <div class="shell about-grid">
-   <h2>For the people behind the work.</h2>
+   <h2 id="about-title">For the people behind the work.</h2>
    <div class="about-copy"><p>TASIMAS is an independent software company creating tools for artists, designers, filmmakers, editors, musicians, and curious minds who like to make things.</p><p>We believe creative software can be capable without being intimidating, thoughtful without being precious, and ambitious without forgetting who it's for.</p></div>
   </div>
  </section>
